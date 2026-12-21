@@ -53,7 +53,7 @@
     "@digital-alchemy/symbols": "26.6.20",
     "@dotenvx/dotenvx": "^2.38.0",
     "chalk": "^6.0.1",
-    "cron": "^4.4.0",
+    "cron": "^5.0.0",
     "dayjs": "^1.11.23",
     "ini": "^7.0.0",
     "js-yaml": "^5.5.0",

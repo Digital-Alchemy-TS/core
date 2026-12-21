@@ -662,7 +662,7 @@ __metadata:
     "@typescript-eslint/parser": "npm:8.76.0"
     "@vitest/coverage-v8": "npm:^5.0.5"
     chalk: "npm:^6.0.1"
-    cron: "npm:^4.4.0"
+    cron: "npm:^5.0.0"
     dayjs: "npm:^1.11.23"
     eslint: "npm:10.17.0"
     eslint-config-prettier: "npm:10.2.0"
@@ -1399,7 +1399,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/luxon@npm:~3.7.0":
+"@types/luxon@npm:~3.7.6":
   version: 3.7.6
   resolution: "@types/luxon@npm:3.7.6"
   checksum: 10/2bc7a58b2cf231455085314821fe9b05a8e97cef2447d8da50be0a8794f0ddfa6d4bbd18eb6259ee881be0da0d08843ce66830a30d5926a25981f91bd5f588a9
@@ -2043,13 +2043,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cron@npm:^4.4.0":
-  version: 4.4.2
-  resolution: "cron@npm:4.4.2"
+"cron@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "cron@npm:5.0.0"
   dependencies:
-    "@types/luxon": "npm:~3.7.0"
-    luxon: "npm:~3.7.0"
-  checksum: 10/bdd8ae8d5c448fb56adf0108651d49176355cae635a8c91a68d470051c013aec48d38dcc856f612f016019221a1b3ef61b7ac79c0491a608eefa7ddbe379f3ec
+    "@types/luxon": "npm:~3.7.6"
+    luxon: "npm:~3.7.2"
+  checksum: 10/8a5a00bd22c773cb7991ec53e87d71bfee8c9a0eb6b00809b79f929d4d42562826660ea46f911d6e1a29b1c673af1b28105b2ce2160df62f51f290f84df50b58
   languageName: node
   linkType: hard
 
@@ -3940,7 +3940,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"luxon@npm:~3.7.0":
+"luxon@npm:~3.7.2":
   version: 3.7.2
   resolution: "luxon@npm:3.7.2"
   checksum: 10/b24cd205ed306ce7415991687897dcc4027921ae413c9116590bc33a95f93b86ce52cf74ba72b4f5c5ab1c10090517f54ac8edfb127c049e0bf55b90dc2260be

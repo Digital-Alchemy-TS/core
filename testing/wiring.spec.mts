@@ -1619,6 +1619,38 @@ describe("Library composition", () => {
     list = [];
   });
 
+  describe("LibraryGroup under TestRunner", () => {
+    it("wires group members when the application is the TestRunner target", async () => {
+      expect.assertions(1);
+      const app = CreateApplication({
+        // @ts-expect-error test application name not in LoadedModules
+        name: "rollup_app",
+        libraries: [LibraryGroup({ members: [LIB_ONE, LibraryGroup({ members: [LIB_TWO] })] })],
+        services: {},
+      });
+      await TestRunner({ target: app }).run(() => {
+        expect(list).toEqual(["base", "one", "two"]);
+      });
+    });
+
+    it("runs setup() services after the group members", async () => {
+      expect.assertions(1);
+      const app = CreateApplication({
+        // @ts-expect-error test application name not in LoadedModules
+        name: "rollup_app",
+        libraries: [LibraryGroup({ members: [LIB_ONE] })],
+        services: {},
+      });
+      await TestRunner({ target: app })
+        .setup(() => {
+          list.push("setup");
+        })
+        .run(() => {
+          expect(list).toEqual(["base", "one", "setup"]);
+        });
+    });
+  });
+
   describe("LibraryGroup + flattenLibraries", () => {
     it("brands a group; isRollup distinguishes it from a library", () => {
       const group = LibraryGroup({ members: [LIB_ONE, LIB_TWO], name: "group" });

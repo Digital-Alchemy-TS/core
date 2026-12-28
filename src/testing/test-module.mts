@@ -26,6 +26,7 @@ import type {
   ModuleConfiguration,
   OptionalModuleConfiguration,
   PartialConfigurationInput,
+  RollupMember,
   ServiceFunction,
   ServiceMap,
   TConfigLogLevel,
@@ -38,6 +39,7 @@ import {
   deepExtend,
   flattenLibraries,
   is,
+  isRollup,
   isSchemaConfig,
   NONE,
 } from "../index.mts";
@@ -275,7 +277,15 @@ export function TestRunner<S extends ServiceMap, C extends OptionalModuleConfigu
     if (target && "depends" in target) {
       return target.depends ?? [];
     }
-    return target && "libraries" in target ? target.libraries : [];
+    return target && "libraries" in target ? expandRollups(target.libraries ?? []) : [];
+  }
+
+  // the target's libraries become the wrapped target's `depends`, which only takes
+  // real libraries, so group carriers have to be replaced with their members here
+  function expandRollups(members: readonly RollupMember[]): TLibrary[] {
+    return members.flatMap(member =>
+      isRollup(member) ? expandRollups(member.members) : [member],
+    );
   }
 
   function mergeConfigurationInputs(
